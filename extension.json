@@ -1,0 +1,66 @@
+{
+  "$schema": "./node_modules/office-ext/schema/extension.json",
+  "id": "com.ctoup.answers",
+  "prefix": "ctoup_answers",
+  "version": "1.0.0",
+  "name": { "en": "Answers", "fr": "Réponses" },
+  "description": {
+    "en": "A question nobody could answer becomes a page everyone finds.",
+    "fr": "Une question sans réponse devient une page que chacun trouve."
+  },
+  "icon": "lightbulb",
+  "gets": [
+    {
+      "en": "Office answers first, from what you may open",
+      "fr": "Office répond d'abord, avec ce que vous pouvez ouvrir"
+    },
+    {
+      "en": "Without an answer, the question is a card on your team's board",
+      "fr": "Sans réponse, la question est une carte sur le tableau de votre équipe"
+    },
+    {
+      "en": "The answer is a page of a notebook, and stays once Answers is removed",
+      "fr": "La réponse est une page d'un carnet, et reste une fois Réponses retiré"
+    }
+  ],
+  "apps": [
+    {
+      "key": "ctoup_answers_page",
+      "surfaces": ["full_page"],
+      "elements": { "none": { "type": "object" } },
+      "permissions": ["cards:read", "cards:change", "cards:create", "ask", "pages:create"]
+    }
+  ],
+  "pages": [
+    {
+      "key": "answers",
+      "app": "ctoup_answers_page",
+      "icon": "lightbulb",
+      "label": { "en": "Answers", "fr": "Réponses" }
+    }
+  ],
+  "provides": {
+    "fields": [
+      {
+        "key": "ctoup_answers_asked_by",
+        "on": "card",
+        "kind": "people",
+        "label": { "en": "Asked by", "fr": "Demandé par" }
+      },
+      {
+        "key": "ctoup_answers_page",
+        "on": "card",
+        "kind": "page",
+        "label": { "en": "Answer", "fr": "Réponse" }
+      }
+    ],
+    "types": [
+      {
+        "key": "ctoup_answers_question",
+        "icon": "lightbulb",
+        "label": { "en": "Question", "fr": "Question" },
+        "fields": ["ctoup_answers_asked_by", "ctoup_answers_page"]
+      }
+    ]
+  }
+}
