@@ -2,12 +2,13 @@
   "$schema": "./node_modules/office-ext/schema/extension.json",
   "id": "com.ctoup.answers",
   "prefix": "ctoup_answers",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": { "en": "Answers", "fr": "Réponses" },
   "description": {
     "en": "A question nobody could answer becomes a page everyone finds.",
     "fr": "Une question sans réponse devient une page que chacun trouve."
   },
+  "author": "CTO UP",
   "icon": "lightbulb",
   "gets": [
     {
@@ -23,6 +24,17 @@
       "fr": "La réponse est une page d'un carnet, et reste une fois Réponses retiré"
     }
   ],
+  "category": "decide",
+  "pictures": [
+    {
+      "file": "pictures/answers.png",
+      "alt": {
+        "en": "A question from a colleague, and the answer being written",
+        "fr": "La question d'un collègue, et la réponse en cours de rédaction"
+      }
+    }
+  ],
+  "source": "https://github.com/cto-up/office-ext-answers",
   "apps": [
     {
       "key": "ctoup_answers_page",
