@@ -12,6 +12,8 @@ An extension of Office: a question nobody could answer becomes a page everyone f
 | `apps/ctoup_answers_page/index.html` | The page as Office takes it, which `npm run build` writes |
 | `test/browser/` | Two people on one board, in Chromium and WebKit, with a page that stands for Office |
 
+To use it, read [docs/use-it.md](docs/use-it.md).
+
 ## Work on it
 
 1. Run `npm install`, then `npm test`.
@@ -31,8 +33,8 @@ An extension of Office: a question nobody could answer becomes a page everyone f
 
 1. Raise `version` in `extension.json` and `package.json`.
 2. Push. Check: **test** is green under **Actions**.
-3. Run `npm run submit`, with the provider's key in `OFFICE_PROVIDER_KEY`.
-   Check: it prints `Submitted:`.
+3. Run `npm run submit -- --office <the address of your Office>`, with the provider's key in `OFFICE_PROVIDER_KEY`.
+   Check: it prints `Submitted:`, and the address where you follow it.
 
 ## License
 
