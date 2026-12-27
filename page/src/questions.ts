@@ -1,4 +1,4 @@
-import type { AppBoard, AppCard, AppCardChange } from "office-app-sdk";
+import type { AppBoard, AppCard, AppCardChange } from "office-ext-sdk";
 
 export const TYPE = "ctoup_answers_question";
 export const ASKED_BY = "ctoup_answers_asked_by";

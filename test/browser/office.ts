@@ -2,9 +2,9 @@
  * frame for each person, sandboxed as Office's own. It asks for `was` as Office
  * does. What a person answers in Office's own windows is in `says`. */
 import type { Page } from "@playwright/test";
-import type { AppBoard, AppCard } from "office-app-sdk";
+import type { AppBoard, AppCard } from "office-ext-sdk";
 import { readFileSync } from "node:fs";
-import { APP_SANDBOX, appSrcdoc } from "office-app-sdk/frame";
+import { APP_SANDBOX, appSrcdoc } from "office-ext-sdk/frame";
 
 export interface Person {
   id: string;

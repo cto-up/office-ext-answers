@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { OfficeApp } from "office-app-sdk";
-import type { OfficeField } from "office-app-sdk/parts";
+import type { OfficeApp } from "office-ext-sdk";
+import type { OfficeField } from "office-ext-sdk/parts";
 import { computed, ref, useTemplateRef } from "vue";
 import type { Words } from "./i18n";
 import { cardOf, MAX_QUESTION } from "./questions";

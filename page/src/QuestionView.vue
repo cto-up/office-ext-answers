@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AppBoard, AppCard, OfficeApp } from "office-app-sdk";
+import type { AppBoard, AppCard, OfficeApp } from "office-ext-sdk";
 import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
 import type { Words } from "./i18n";
 import { markdownOf } from "./markdown";

@@ -1,5 +1,5 @@
 import { computed, shallowRef, ref, triggerRef } from "vue";
-import type { AppBoard, AppCard, OfficeApp } from "office-app-sdk";
+import type { AppBoard, AppCard, OfficeApp } from "office-ext-sdk";
 import type { Words } from "./i18n";
 import { answerOf, isAnswered, listsOf, pageOf, undoOf } from "./questions";
 

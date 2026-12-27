@@ -8,7 +8,7 @@ An extension of Office: a question nobody could answer becomes a page everyone f
 | `page/src/questions.ts` | What a question is, its lists, and what an answer changes. Plain functions |
 | `page/src/useQuestions.ts` | The questions, live, and how one is answered and given back |
 | `page/src/markdown.ts` | What people write, as the Markdown of a page |
-| `page/src/*.vue` | The page, in Vue, on [`office-app-sdk`](https://www.npmjs.com/package/office-app-sdk) |
+| `page/src/*.vue` | The page, in Vue, on [`office-ext-sdk`](https://www.npmjs.com/package/office-ext-sdk) |
 | `apps/ctoup_answers_page/index.html` | The page as Office takes it, which `npm run build` writes |
 | `test/browser/` | Two people on one board, in Chromium and WebKit, with a page that stands for Office |
 
@@ -23,7 +23,7 @@ To use it, read [docs/use-it.md](docs/use-it.md).
 3. Run `npm run dev`, give the address of a test organization, and select **Allow** in the browser.
    Check: **Answers** is in the menu. Ctrl+C removes it.
 
-> Note: it needs `office-ext` and `office-app-sdk` 0.1.3 or later, for the permissions `ask` and `pages:create`.
+> Note: it needs `office-ext` and `office-ext-sdk` 0.2.0 or later, for the permissions `ask` and `pages:create`.
 
 > Note: Office's answer is for the person who asks, from what they may open. The page hears only whether there was one: nothing of it goes on the card, which the whole team reads.
 
