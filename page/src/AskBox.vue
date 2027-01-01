@@ -43,6 +43,8 @@ async function ask() {
   }
 }
 
+defineExpose({ focus: () => field.value?.focus() });
+
 function clear() {
   last.value = undefined;
   text.value = "";

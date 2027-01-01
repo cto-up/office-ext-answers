@@ -11,7 +11,7 @@ import {
 } from "vue";
 import AskBox from "./AskBox.vue";
 import { wordsFor } from "./i18n";
-import { pathOf, placeOf, type Place } from "./place";
+import { ASK, pathOf, placeOf, type Place } from "./place";
 import QuestionView, { type Work } from "./QuestionView.vue";
 import { askersOf, isAnswered, nameOf, ROWS, TABS } from "./questions";
 import { useQuestions } from "./useQuestions";
@@ -30,8 +30,24 @@ const { board, cards, lists, failed, load, stop, answer } = useQuestions(
 );
 void load();
 
-const place = ref<Place>(placeOf(props.app.context.page?.path ?? ""));
-const stopPlace = props.app.onNavigate((path) => (place.value = placeOf(path)));
+const path = props.app.context.page?.path ?? "";
+const place = ref<Place>(placeOf(path));
+/** /question opened the page: the cursor goes where a question is written. */
+const asking = ref(path === ASK);
+const box = useTemplateRef<InstanceType<typeof AskBox>>("box");
+watch(
+  [asking, box],
+  () => {
+    if (!asking.value || !box.value) return;
+    asking.value = false;
+    box.value.focus();
+  },
+  { flush: "post" },
+);
+const stopPlace = props.app.onNavigate((path) => {
+  place.value = placeOf(path);
+  asking.value = path === ASK;
+});
 function go(to: Partial<Place>) {
   place.value = { ...place.value, ...to };
   props.app.navigate(pathOf(place.value));
@@ -108,6 +124,7 @@ function asked() {
       <p v-else-if="!board" class="muted" role="status">{{ w.loading }}</p>
       <AskBox
         v-else
+        ref="box"
         :app="app"
         :can-change="board.canChange"
         :w="w"

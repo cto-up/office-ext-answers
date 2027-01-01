@@ -241,6 +241,9 @@ export async function openOffice(
     },
   );
   return Object.fromEntries(
-    people.map((p) => [p.id, page.frameLocator(`#${p.id}`)]),
+    people.map((p) => [
+      p.id,
+      page.frameLocator(`#${p.id}`).frameLocator("iframe"),
+    ]),
   );
 }

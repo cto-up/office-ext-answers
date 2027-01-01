@@ -6,6 +6,9 @@ export interface Place {
   id: string;
 }
 
+/** Where /question leads: the lists, ready to write. */
+export const ASK = "ask";
+
 export function placeOf(path: string): Place {
   const [tab, id = ""] = path.split("/");
   const known = TABS.find((t) => t === tab);

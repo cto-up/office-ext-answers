@@ -2,8 +2,11 @@
   "$schema": "./node_modules/office-ext/schema/extension.json",
   "id": "com.ctoup.answers",
   "prefix": "ctoup_answers",
-  "version": "1.1.0",
-  "name": { "en": "Answers", "fr": "Réponses" },
+  "version": "1.2.0",
+  "name": {
+    "en": "Answers",
+    "fr": "Réponses"
+  },
   "description": {
     "en": "A question nobody could answer becomes a page everyone finds.",
     "fr": "Une question sans réponse devient une page que chacun trouve."
@@ -39,8 +42,18 @@
     {
       "key": "ctoup_answers_page",
       "surfaces": ["full_page"],
-      "elements": { "none": { "type": "object" } },
-      "permissions": ["cards:read", "cards:change", "cards:create", "ask", "pages:create"]
+      "elements": {
+        "none": {
+          "type": "object"
+        }
+      },
+      "permissions": [
+        "cards:read",
+        "cards:change",
+        "cards:create",
+        "ask",
+        "pages:create"
+      ]
     }
   ],
   "pages": [
@@ -48,7 +61,10 @@
       "key": "answers",
       "app": "ctoup_answers_page",
       "icon": "lightbulb",
-      "label": { "en": "Answers", "fr": "Réponses" }
+      "label": {
+        "en": "Answers",
+        "fr": "Réponses"
+      }
     }
   ],
   "provides": {
@@ -57,21 +73,50 @@
         "key": "ctoup_answers_asked_by",
         "on": "card",
         "kind": "people",
-        "label": { "en": "Asked by", "fr": "Demandé par" }
+        "label": {
+          "en": "Asked by",
+          "fr": "Demandé par"
+        }
       },
       {
         "key": "ctoup_answers_page",
         "on": "card",
         "kind": "page",
-        "label": { "en": "Answer", "fr": "Réponse" }
+        "label": {
+          "en": "Answer",
+          "fr": "Réponse"
+        }
       }
     ],
     "types": [
       {
         "key": "ctoup_answers_question",
         "icon": "lightbulb",
-        "label": { "en": "Question", "fr": "Question" },
+        "label": {
+          "en": "Question",
+          "fr": "Question"
+        },
         "fields": ["ctoup_answers_asked_by", "ctoup_answers_page"]
+      }
+    ],
+    "commands": [
+      {
+        "key": "ctoup_answers_question",
+        "on": "chat",
+        "effect": "read",
+        "for": ["people"],
+        "label": {
+          "en": "Ask the team a question",
+          "fr": "Poser une question à l'équipe"
+        },
+        "description": {
+          "en": "Opens a new question. None of the messages are in it.",
+          "fr": "Ouvre une nouvelle question. Aucun message ne s'y trouve."
+        },
+        "opens": {
+          "page": "answers",
+          "path": "ask"
+        }
       }
     ]
   }

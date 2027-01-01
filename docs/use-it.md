@@ -16,6 +16,8 @@
 3. Change the question if you want, and choose an owner when you know who can answer. Then create the card.
    Check: your question is under **Yours**.
 
+> Note: in a conversation, type `/question`: Answers opens, ready to write. None of the messages are in it.
+
 > Note: only you see what Office answered: it comes from what you may open. The question itself is read by the whole team.
 
 > Note: you get a message when somebody else answers. The question then says **Answered** under **Yours**.
